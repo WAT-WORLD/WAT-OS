@@ -3,409 +3,714 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAT OS 3.7</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAT OS 4.0 — ULTRA EDITION</title>
 <style>
+:root{
+ --blue:#087cf0;
+ --glass:rgba(13,30,58,.78);
+ --text:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Arial;color:white;overflow:hidden}
+body{
+ margin:0;
+ font-family:"Segoe UI",Arial,sans-serif;
+ color:var(--text);
+ overflow:hidden;
+ background:#071b39;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 #desktop{
- height:100vh;
+ position:fixed;inset:0;
  background:
- radial-gradient(circle at 75% 20%,#42b5ff,transparent 30%),
- radial-gradient(circle at 15% 90%,#1455a8,transparent 40%),
- linear-gradient(135deg,#061a3a,#0875cf);
+ radial-gradient(circle at 75% 15%,#49c4ff99,transparent 28%),
+ radial-gradient(circle at 15% 80%,#174bba,transparent 35%),
+ linear-gradient(135deg,#06152f,#0879d5 65%,#142e70);
+ background-size:cover;background-position:center;
 }
-.topbar{
- height:48px;background:#ffffff20;backdrop-filter:blur(20px);
+#topbar{
+ position:absolute;top:0;left:0;right:0;height:39px;
  display:flex;align-items:center;justify-content:space-between;
- padding:0 22px
+ padding:0 18px;background:#071a35aa;
+ backdrop-filter:blur(20px);font-size:13px;
 }
-.logo{font-size:19px;font-weight:bold}
-#clock{font-size:14px}
-.icons{padding:25px;display:grid;grid-template-columns:90px;gap:12px}
-.desktop-icon{
- text-align:center;padding:12px 4px;border-radius:12px;
- cursor:pointer;font-size:12px
+#desktop-icons{
+ position:absolute;top:55px;left:15px;
+ display:grid;grid-template-columns:repeat(1,82px);gap:10px;
 }
-.desktop-icon:hover{background:#ffffff30}
-.desktop-icon span{display:block;font-size:34px;margin-bottom:8px}
-.wallpaper{
- position:absolute;right:9%;top:34%;font-size:clamp(55px,10vw,110px);
- font-weight:bold;pointer-events:none;text-shadow:0 10px 40px #001c5080
+.d-icon{
+ width:76px;min-height:75px;border:1px solid transparent;
+ border-radius:12px;background:transparent;color:white;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:5px;font-size:12px;
+ text-shadow:0 2px 4px #000;
 }
+.d-icon span{font-size:30px}
+.d-icon:hover{background:#ffffff25;border-color:#ffffff30}
+#widgets{
+ position:absolute;right:25px;top:65px;width:235px;
+ display:flex;flex-direction:column;gap:12px;
+}
+.widget{
+ background:#071a3580;border:1px solid #ffffff25;
+ border-radius:18px;padding:17px;
+ backdrop-filter:blur(20px);
+ box-shadow:0 12px 35px #00102c30;
+}
+.widget .big{font-size:32px;font-weight:600}
+.widget small{opacity:.75}
 #taskbar{
- position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
- display:flex;gap:8px;padding:10px 14px;
- background:#071e42d9;border:1px solid #ffffff45;
- border-radius:18px;backdrop-filter:blur(20px);z-index:10
+ position:absolute;bottom:0;left:0;right:0;height:65px;
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ background:#06152dcc;backdrop-filter:blur(25px);
+ border-top:1px solid #ffffff25;padding:7px;
 }
-.task{font-size:24px;background:transparent;border:0;color:white;
- padding:8px;border-radius:10px;cursor:pointer}
-.task:hover{background:#ffffff30}
-#start{
- display:none;position:absolute;z-index:20;bottom:85px;left:50%;
- transform:translateX(-50%);width:340px;padding:22px;
- background:#102e50f2;border:1px solid #ffffff50;
- border-radius:20px;backdrop-filter:blur(20px)
+.taskbtn{
+ min-width:44px;height:44px;padding:0 12px;
+ border:1px solid transparent;border-radius:13px;
+ background:transparent;color:white;font-size:22px;
+ transition:.2s;
 }
-.start-app{padding:12px;border-radius:10px;cursor:pointer}
-.start-app:hover{background:#ffffff25}
-.window{
- display:none;position:absolute;z-index:5;left:9%;top:9%;
- width:82%;height:78%;background:#f1f5fa;color:#18324e;
- border-radius:16px;overflow:hidden;box-shadow:0 20px 70px #0009
+.taskbtn:hover,.taskbtn.active{background:#ffffff24;border-color:#ffffff25}
+#task-right{
+ position:absolute;right:17px;display:flex;align-items:center;
+ gap:12px;font-size:12px;
 }
-.head{
- height:48px;background:#103d70;color:white;
- display:flex;justify-content:space-between;align-items:center;
- padding:0 15px;cursor:move
+#start-button{background:#087cf0}
+#start-menu{
+ display:none;position:absolute;bottom:75px;left:50%;
+ transform:translateX(-50%);width:min(540px,94vw);
+ max-height:75vh;overflow:auto;
+ padding:20px;border-radius:22px;
+ background:#102744ed;backdrop-filter:blur(30px);
+ border:1px solid #ffffff30;
+ box-shadow:0 20px 70px #0008;
 }
-.head button{background:transparent;color:white;border:0;
- padding:8px;cursor:pointer;border-radius:7px}
-.head button:hover{background:#ffffff30}
-.body{height:calc(100% - 48px);padding:20px;overflow:auto}
-.browser{padding:0!important;display:flex;flex-direction:column}
-.tabs{display:flex;gap:5px;padding:8px;background:#e1eaf5;overflow:auto}
-.tab{padding:9px 13px;background:#cfdeed;border-radius:8px;
- cursor:pointer;white-space:nowrap;font-size:12px}
-.tab.active{background:white}
-.toolbar{display:flex;gap:7px;padding:10px;background:white;flex-wrap:wrap}
-.toolbar button{
- border:0;background:#e9f1fa;padding:10px 13px;
- border-radius:9px;cursor:pointer
+#start-menu.show{display:block;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+#start-menu h2{margin:0 0 15px}
+#start-search{
+ width:100%;padding:12px 15px;border-radius:12px;
+ border:1px solid #ffffff35;background:#ffffff16;color:white;
+ outline:none;margin-bottom:18px;
 }
-.toolbar button:hover{background:#d2e6fb}
-#address{
- flex:1;min-width:130px;padding:11px;
- border:1px solid #cad9e9;border-radius:9px
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.app-tile{
+ padding:13px 5px;border:1px solid transparent;border-radius:13px;
+ background:#ffffff0b;color:white;display:flex;
+ flex-direction:column;align-items:center;gap:7px;
+ font-size:12px;
 }
-.home{
- flex:1;overflow:auto;text-align:center;padding:35px 15px;
- background:linear-gradient(145deg,#fff,#eaf4ff);color:#183d65
+.app-tile:hover{background:#ffffff20;border-color:#ffffff25}
+.app-tile span{font-size:27px}
+#window-layer{position:absolute;inset:40px 0 68px;pointer-events:none}
+.win{
+ position:absolute;top:60px;left:50%;transform:translateX(-50%);
+ width:min(720px,92vw);height:min(510px,75vh);
+ min-width:290px;min-height:220px;
+ background:#f5f8ff;color:#18253a;
+ border:1px solid #ffffff90;border-radius:15px;
+ box-shadow:0 20px 65px #00132d65;
+ overflow:hidden;pointer-events:auto;
+ display:flex;flex-direction:column;
 }
-.home h1{font-size:38px;color:#087de0}
-.home input{
- width:min(450px,90%);padding:15px;
- border:1px solid #ccdbea;border-radius:12px;font-size:16px
+.win.maximized{
+ top:0!important;left:0!important;transform:none!important;
+ width:100%!important;height:100%!important;
+ border-radius:0;
 }
+.win-head{
+ height:43px;flex-shrink:0;background:#e8effa;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 10px 0 15px;cursor:grab;user-select:none;
+ border-bottom:1px solid #d5deeb;
+}
+.win-head strong{font-size:13px}
+.win-controls{display:flex;gap:5px}
+.win-controls button{
+ width:30px;height:28px;border:0;border-radius:7px;
+ background:transparent;color:#25354d;
+}
+.win-controls button:hover{background:#d6e0ef}
+.win-controls .close:hover{background:#e34c58;color:white}
+.win-body{padding:19px;overflow:auto;flex:1}
+.win-body h2{margin-top:0}
 .primary{
- background:#087de0;color:white;border:0;padding:13px 18px;
- border-radius:10px;cursor:pointer;margin:8px
+ background:var(--blue);color:white;border:0;
+ border-radius:9px;padding:10px 15px;
 }
-.primary:hover{background:#0564b8}
-.favorites{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.favorites button{
- padding:10px;border:0;border-radius:9px;background:#dcecff;
- color:#17416b;cursor:pointer
+.secondary{
+ background:#e6edf7;color:#24354d;border:0;
+ border-radius:9px;padding:10px 14px;
 }
-.card{background:white;padding:17px;border-radius:12px;margin:10px 0}
-#message{
- display:none;position:absolute;bottom:85px;right:20px;
- padding:14px;background:#102e50;border-radius:12px;z-index:30
+.card{
+ background:white;border:1px solid #e1e8f2;
+ border-radius:13px;padding:14px;
+ box-shadow:0 3px 12px #172e4b0b;
 }
-textarea{width:100%;height:65%;padding:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.field{
+ width:100%;padding:11px;border:1px solid #ccd7e6;
+ border-radius:9px;background:white;color:#18253a;
+}
+textarea.field{min-height:180px;resize:vertical}
+.muted{color:#64748b;font-size:13px}
+.wall{
+ height:95px;border-radius:10px;margin-bottom:8px;
+ border:2px solid #ffffff;
+}
+.wall-card button{width:100%}
+.browserbar{display:flex;gap:7px;margin-bottom:12px}
+.browserbar input{flex:1;min-width:0}
+.browser-frame{
+ width:100%;height:280px;border:1px solid #dbe3ef;
+ border-radius:10px;background:#eaf1fa;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;
+}
+#toast{
+ position:absolute;right:20px;bottom:82px;
+ background:#102744ed;border:1px solid #ffffff30;
+ color:white;padding:13px 18px;border-radius:12px;
+ opacity:0;transform:translateY(10px);
+ transition:.25s;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+#notification-panel{
+ display:none;position:absolute;right:15px;bottom:75px;
+ width:300px;padding:17px;border-radius:17px;
+ background:#102744ed;backdrop-filter:blur(20px);
+ border:1px solid #ffffff30;
+}
+#notification-panel.show{display:block}
+#paintCanvas{width:100%;height:270px;border:1px solid #ccd7e6;border-radius:10px;touch-action:none}
+@media(max-width:600px){
+ #widgets{display:none}
+ #desktop-icons{grid-template-columns:repeat(2,75px)}
+ #task-right{display:none}
+ .app-grid{grid-template-columns:repeat(3,1fr)}
+ .win{height:78vh}
+}
 </style>
 </head>
 <body>
 <div id="desktop">
- <div class="topbar">
-  <div class="logo">💙 WAT OS 3.7</div>
-  <div id="clock"></div>
+ <div id="topbar">
+  <strong>💠 WAT OS 4.0</strong>
+  <span id="top-date">WORLD APPS TECNOLOGIA</span>
+  <span>● Sistema online</span>
  </div>
- <div class="icons" id="desktopIcons"></div>
- <div class="wallpaper">WAT.</div>
-</div>
 
-<div id="start">
- <h2>💙 WAT OS</h2>
- <input id="filter" placeholder="Pesquisar aplicações..." oninput="filterApps(this.value)"
- style="width:100%;padding:12px;border-radius:9px;border:0">
- <div id="startApps"></div>
-</div>
+ <div id="desktop-icons">
+  <button class="d-icon" onclick="openApp('files')"><span>📁</span>Ficheiros</button>
+  <button class="d-icon" onclick="openApp('browser')"><span>🌐</span>WAT Browser</button>
+  <button class="d-icon" onclick="openApp('store')"><span>🛍️</span>WAT Store</button>
+  <button class="d-icon" onclick="openApp('notes')"><span>📝</span>Notas</button>
+  <button class="d-icon" onclick="openApp('wallpapers')"><span>🖼️</span>Fundos</button>
+ </div>
 
-<div id="taskbar">
- <button class="task" onclick="toggleStart()">⊞</button>
- <button class="task" onclick="openApp('browser')">🌐</button>
- <button class="task" onclick="openApp('files')">📁</button>
- <button class="task" onclick="openApp('notes')">📝</button>
- <button class="task" onclick="openApp('calculator')">🧮</button>
- <button class="task" onclick="openApp('store')">🛍️</button>
- <button class="task" onclick="openApp('settings')">⚙️</button>
-</div>
-
-<div class="window" id="win">
- <div class="head" id="head">
-  <b id="title">WAT OS</b>
-  <div>
-   <button onclick="minimize()">－</button>
-   <button onclick="maximize()">□</button>
-   <button onclick="closeWindow()">✕</button>
+ <div id="widgets">
+  <div class="widget">
+   <small>HORA ATUAL</small>
+   <div class="big" id="clock">--:--</div>
+   <div id="date-widget"></div>
+  </div>
+  <div class="widget">
+   <div style="font-size:22px">☀️ Bom dia!</div>
+   <small>Bem-vindo ao WAT OS 4.0</small>
+  </div>
+  <div class="widget">
+   <strong>💙 WAT</strong>
+   <p style="margin-bottom:0;font-size:12px">WORLD APPS TECNOLOGIA</p>
   </div>
  </div>
- <div class="body" id="content"></div>
+
+ <div id="window-layer"></div>
+
+ <div id="start-menu">
+  <h2>💠 Iniciar</h2>
+  <input id="start-search" placeholder="🔎 Procurar aplicações..." oninput="filterApps(this.value)">
+  <p class="muted" style="color:#c6d6ec">Aplicações</p>
+  <div class="app-grid" id="start-apps"></div>
+  <div style="display:flex;justify-content:space-between;margin-top:18px">
+   <strong>WAT OS 4.0</strong>
+   <button class="secondary" onclick="notify('Obrigado por utilizares o WAT OS!')">ⓘ Sobre</button>
+  </div>
+ </div>
+
+ <div id="notification-panel">
+  <h3 style="margin-top:0">🔔 Notificações</h3>
+  <p>Bem-vindo ao WAT OS 4.0!</p>
+  <p class="muted">Não tens novas notificações.</p>
+  <button class="secondary" onclick="closeNotifications()">Fechar</button>
+ </div>
+
+ <div id="toast"></div>
+
+ <div id="taskbar">
+  <button class="taskbtn" id="start-button" onclick="toggleStart()">💠</button>
+  <button class="taskbtn" onclick="openApp('browser')" title="Browser">🌐</button>
+  <button class="taskbtn" onclick="openApp('files')" title="Ficheiros">📁</button>
+  <button class="taskbtn" onclick="openApp('notes')" title="Notas">📝</button>
+  <button class="taskbtn" onclick="openApp('store')" title="Store">🛍️</button>
+  <button class="taskbtn" onclick="openApp('settings')" title="Definições">⚙️</button>
+  <div id="task-right">
+   <button class="taskbtn" onclick="toggleNotifications()">🔔</button>
+   <span id="task-clock">--:--</span>
+  </div>
+ </div>
 </div>
-<div id="message"></div>
 
 <script>
 const apps={
- browser:["🌐","WAT Browser"],
- files:["📁","Ficheiros"],
- notes:["📝","Notas"],
- calculator:["🧮","Calculadora"],
- store:["🛍️","WAT Store"],
- settings:["⚙️","Definições"],
- about:["💙","Sobre"]
+ browser:{icon:"🌐",name:"WAT Browser"},
+ files:{icon:"📁",name:"WAT Files"},
+ notes:{icon:"📝",name:"WAT Notes"},
+ calculator:{icon:"🧮",name:"Calculadora"},
+ calendar:{icon:"📅",name:"Calendário"},
+ store:{icon:"🛍️",name:"WAT Store"},
+ wallpapers:{icon:"🖼️",name:"Fundos de ecrã"},
+ settings:{icon:"⚙️",name:"Definições"},
+ music:{icon:"🎵",name:"WAT Music"},
+ video:{icon:"🎬",name:"WAT Video"},
+ paint:{icon:"🎨",name:"WAT Paint"},
+ about:{icon:"💠",name:"Sobre o WAT OS"}
 };
 
-let tabs=[];
-let activeTab=0;
-let favorites=JSON.parse(localStorage.getItem("wat37favorites")||"[]");
-let notes=localStorage.getItem("wat37notes")||"";
-let maximized=false;
+let zIndex=10;
+let winCount=0;
+let installed=Object.keys(apps);
+let notesText=localStorage.getItem("wat40notes")||"";
+let currentAudio=null;
+let currentVideo=null;
 
-const desktopIcons=document.getElementById("desktopIcons");
-const startApps=document.getElementById("startApps");
+const wallpaperOptions={
+ "Azul WAT":"radial-gradient(circle at 75% 15%,#49c4ff99,transparent 28%),linear-gradient(135deg,#06152f,#0879d5 65%,#142e70)",
+ "Roxo Neon":"radial-gradient(circle at 70% 20%,#e080ff,transparent 30%),linear-gradient(135deg,#241047,#813cba)",
+ "Natureza":"linear-gradient(135deg,#123c2a,#63a76c)",
+ "Pôr do Sol":"linear-gradient(135deg,#ff9a54,#bd4c8d,#392b72)",
+ "Tecnologia":"radial-gradient(circle at 50% 50%,#087de0,transparent 35%),linear-gradient(135deg,#020b24,#123e70)",
+ "Dark Mode":"linear-gradient(135deg,#080b16,#29344b)",
+ "Oceano":"radial-gradient(circle at 30% 30%,#57e5e8,transparent 30%),linear-gradient(135deg,#00345a,#007cae)"
+};
 
-function buildApps(){
- desktopIcons.innerHTML="";
- startApps.innerHTML="";
- for(const id in apps){
-  let [emoji,name]=apps[id];
-  desktopIcons.innerHTML+=`
-   <div class="desktop-icon" onclick="openApp('${id}')">
-    <span>${emoji}</span>${name}
-   </div>`;
-  startApps.innerHTML+=`
-   <div class="start-app" data-name="${name.toLowerCase()}"
-    onclick="openApp('${id}')">${emoji} ${name}</div>`;
- }
+function notify(message){
+ const t=document.getElementById("toast");
+ t.textContent="💠 "+message;
+ t.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 }
-buildApps();
 
-function filterApps(q){
- document.querySelectorAll(".start-app").forEach(a=>{
-  a.style.display=a.dataset.name.includes(q.toLowerCase())?"block":"none";
+function toggleStart(){
+ document.getElementById("start-menu").classList.toggle("show");
+ document.getElementById("notification-panel").classList.remove("show");
+}
+function closeStart(){document.getElementById("start-menu").classList.remove("show")}
+function toggleNotifications(){
+ document.getElementById("notification-panel").classList.toggle("show");
+ closeStart();
+}
+function closeNotifications(){document.getElementById("notification-panel").classList.remove("show")}
+
+function buildStart(){
+ const area=document.getElementById("start-apps");
+ area.innerHTML="";
+ Object.entries(apps).forEach(([id,a])=>{
+  const b=document.createElement("button");
+  b.className="app-tile";
+  b.dataset.name=a.name.toLowerCase();
+  b.innerHTML=`<span>${a.icon}</span>${a.name}`;
+  b.onclick=()=>{openApp(id);closeStart()};
+  area.appendChild(b);
  });
 }
-function toggleStart(){
- let s=document.getElementById("start");
- s.style.display=s.style.display==="block"?"none":"block";
+function filterApps(q){
+ document.querySelectorAll(".app-tile").forEach(el=>{
+  el.style.display=el.dataset.name.includes(q.toLowerCase())?"flex":"none";
+ });
 }
+
 function openApp(id){
  if(!apps[id])return;
- document.getElementById("start").style.display="none";
- document.getElementById("win").style.display="block";
- document.getElementById("title").textContent=apps[id][1];
- renderApp(id);
+ closeStart();
+ const layer=document.getElementById("window-layer");
+ const win=document.createElement("div");
+ win.className="win";
+ win.style.zIndex=++zIndex;
+ win.style.left=`${Math.max(20,50+(winCount%5)*16)}%`;
+ win.style.top=`${35+(winCount%5)*15}px`;
+ winCount++;
+ win.innerHTML=`
+  <div class="win-head">
+   <strong>${apps[id].icon} ${apps[id].name}</strong>
+   <div class="win-controls">
+    <button title="Minimizar" onclick="minimizeWin(this)">—</button>
+    <button title="Maximizar" onclick="maximizeWin(this)">□</button>
+    <button class="close" title="Fechar" onclick="this.closest('.win').remove()">✕</button>
+   </div>
+  </div>
+  <div class="win-body">${renderApp(id)}</div>`;
+ layer.appendChild(win);
+ makeDraggable(win);
+ win.addEventListener("pointerdown",()=>win.style.zIndex=++zIndex);
+ notify(apps[id].name+" aberto");
 }
-function closeWindow(){document.getElementById("win").style.display="none"}
-function minimize(){closeWindow()}
-function maximize(){
- maximized=!maximized;
- let w=document.getElementById("win");
- w.style.left=maximized?"0":"9%";
- w.style.top=maximized?"48px":"9%";
- w.style.width=maximized?"100%":"82%";
- w.style.height=maximized?"calc(100% - 115px)":"78%";
+
+function minimizeWin(btn){
+ const w=btn.closest(".win");
+ w.style.display="none";
+ const restore=document.createElement("button");
+ restore.className="taskbtn";
+ restore.textContent="🗔";
+ restore.title="Restaurar janela";
+ restore.onclick=()=>{w.style.display="flex";restore.remove()};
+ document.getElementById("taskbar").insertBefore(restore,document.getElementById("task-right"));
 }
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+
+function maximizeWin(btn){
+ const w=btn.closest(".win");
+ w.classList.toggle("maximized");
+}
+
+function makeDraggable(win){
+ const head=win.querySelector(".win-head");
+ let sx=0,sy=0,ox=0,oy=0,moving=false;
+ head.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button")||win.classList.contains("maximized"))return;
+  moving=true;
+  sx=e.clientX;sy=e.clientY;
+  const r=win.getBoundingClientRect();
+  ox=r.left;oy=r.top;
+  head.setPointerCapture(e.pointerId);
+ });
+ head.addEventListener("pointermove",e=>{
+  if(!moving)return;
+  const x=Math.max(0,Math.min(window.innerWidth-win.offsetWidth,ox+e.clientX-sx));
+  const y=Math.max(0,Math.min(window.innerHeight-110,oy+e.clientY-sy));
+  win.style.left=x+"px";
+  win.style.top=y+"px";
+  win.style.transform="none";
+ });
+ head.addEventListener("pointerup",()=>moving=false);
+ head.addEventListener("pointercancel",()=>moving=false);
 }
 
 function renderApp(id){
- const c=document.getElementById("content");
- c.className="body";
- if(id==="browser"){
-  c.classList.add("browser");
-  if(!tabs.length)newTab(false);
-  renderBrowser();
- }else if(id==="notes"){
-  c.innerHTML=`
-   <h2>📝 WAT Notes</h2>
-   <textarea id="noteText">${escapeHTML(notes)}</textarea>
-   <br><button class="primary" onclick="saveNotes()">Guardar</button>`;
- }else if(id==="calculator"){
-  c.innerHTML=`
-   <h2>🧮 Calculadora</h2>
-   <input id="calcDisplay" style="width:100%;padding:16px;font-size:24px">
-   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px">
-   ${["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+","C"].map(x=>
-    `<button class="primary" onclick="calc('${x}')">${x}</button>`).join("")}
-   </div>`;
- }else if(id==="files"){
-  c.innerHTML="<h2>📁 Ficheiros</h2><div class='card'>📄 index.html</div><div class='card'>💙 WAT OS 3.7</div>";
- }else if(id==="store"){
-  c.innerHTML="<h2>🛍️ WAT Store</h2>"+Object.entries(apps).map(([k,a])=>
-   `<div class='card'>${a[0]} ${a[1]} <button class='primary' onclick="openApp('${k}')">Abrir</button></div>`).join("");
- }else if(id==="settings"){
-  c.innerHTML=`
-   <h2>⚙️ Definições</h2>
-   <div class="card">Tema WAT azul</div>
-   <button class="primary" onclick="setTheme('blue')">Azul</button>
-   <button class="primary" onclick="setTheme('purple')">Roxo</button>
-   <button class="primary" onclick="setTheme('dark')">Escuro</button>`;
- }else{
-  c.innerHTML="<h2>💙 WAT OS 3.7</h2><p>WORLD APPS TECNOLOGIA</p>";
- }
+ if(id==="browser")return `
+  <h2>🌐 WAT Browser</h2>
+  <p class="muted">Pesquisa na Internet ou abre um endereço.</p>
+  <div class="browserbar">
+   <input class="field" id="browser-url" placeholder="Escreve um endereço ou pesquisa...">
+   <button class="primary" onclick="browse()">Ir</button>
+  </div>
+  <div class="browser-frame">
+   <div><div style="font-size:48px">🌐</div>
+   <h2>WAT Browser</h2>
+   <p>O teu mundo começa aqui.</p>
+   <button class="primary" onclick="quickBrowse('https://www.google.com')">Google</button>
+   <button class="secondary" onclick="quickBrowse('https://www.wikipedia.org')">Wikipedia</button>
+   <p class="muted">Por segurança e compatibilidade, os sites abrem numa nova janela do navegador.</p></div>
+  </div>`;
+
+ if(id==="files")return `
+  <h2>📁 WAT Files</h2>
+  <p class="muted">Explorador de ficheiros do WAT OS.</p>
+  <div class="cards">
+   ${[["📄","Documentos"],["🖼️","Imagens"],["🎵","Música"],["🎬","Vídeos"],["⬇️","Transferências"]].map(x=>`
+    <div class="card"><div style="font-size:30px">${x[0]}</div><strong>${x[1]}</strong></div>`).join("")}
+  </div>
+  <p class="muted">Esta versão apresenta as pastas do sistema. Os ficheiros pessoais continuam no teu computador.</p>`;
+
+ if(id==="notes")return `
+  <h2>📝 WAT Notes</h2>
+  <p class="muted">As tuas notas são guardadas automaticamente neste navegador.</p>
+  <textarea class="field" id="notes-area" placeholder="Escreve aqui as tuas ideias...">${escapeHtml(notesText)}</textarea>
+  <p><button class="primary" onclick="saveNotes()">Guardar notas</button>
+  <button class="secondary" onclick="clearNotes()">Limpar</button></p>`;
+
+ if(id==="calculator")return `
+  <h2>🧮 Calculadora</h2>
+  <input class="field" id="calc-display" value="0" readonly style="font-size:25px;text-align:right;margin-bottom:12px">
+  <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+   ${["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","+","(" ,")","⌫","="].map(k=>`
+    <button class="secondary" style="font-size:20px" onclick="calcPress('${k}')">${k}</button>`).join("")}
+  </div>`;
+
+ if(id==="calendar")return `
+  <h2>📅 Calendário</h2>
+  <div class="card">
+   <h2 id="calendar-month"></h2>
+   <div id="calendar-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center"></div>
+  </div>`;
+
+ if(id==="wallpapers")return `
+  <h2>🖼️ Fundos de ecrã</h2>
+  <p class="muted">Escolhe o visual do teu WAT OS.</p>
+  <div class="cards">
+   ${Object.entries(wallpaperOptions).map(([name,bg])=>`
+    <div class="card wall-card">
+     <div class="wall" style="background:${bg}"></div>
+     <strong>${name}</strong>
+     <p><button class="primary" onclick="setWallpaper('${name}')">Aplicar</button></p>
+    </div>`).join("")}
+  </div>
+  <div class="card" style="margin-top:14px">
+   <strong>🖼️ Imagem personalizada</strong>
+   <p class="muted">Escolhe uma imagem do teu computador.</p>
+   <input type="file" accept="image/*" onchange="uploadWallpaper(event)">
+  </div>`;
+
+ if(id==="settings")return `
+  <h2>⚙️ Definições</h2>
+  <div class="cards">
+   <div class="card"><h3>🎨 Personalização</h3>
+    <button class="primary" onclick="openApp('wallpapers')">Alterar fundo</button></div>
+   <div class="card"><h3>🕒 Data e hora</h3>
+    <p class="muted">A hora é sincronizada com o computador.</p></div>
+   <div class="card"><h3>💠 Sistema</h3>
+    <p>WAT OS 4.0 ULTRA EDITION</p></div>
+   <div class="card"><h3>🧹 Dados</h3>
+    <button class="secondary" onclick="resetWallpaper()">Repor fundo original</button></div>
+  </div>`;
+
+ if(id==="store")return `
+  <h2>🛍️ WAT Store</h2>
+  <p class="muted">Aplicações disponíveis no WAT OS.</p>
+  <div class="cards">
+   ${Object.entries(apps).filter(([key])=>key!=="store").map(([key,a])=>`
+    <div class="card">
+     <div style="font-size:30px">${a.icon}</div>
+     <strong>${a.name}</strong>
+     <p><button class="primary" onclick="openApp('${key}')">Abrir</button></p>
+    </div>`).join("")}
+  </div>`;
+
+ if(id==="music")return `
+  <h2>🎵 WAT Music</h2>
+  <p class="muted">Escolhe um ficheiro de áudio do teu computador.</p>
+  <input type="file" accept="audio/*" onchange="playMusic(event)">
+  <div class="card" style="margin-top:15px">
+   <div style="font-size:40px">🎧</div>
+   <audio id="audio-player" controls style="width:100%"></audio>
+  </div>`;
+
+ if(id==="video")return `
+  <h2>🎬 WAT Video</h2>
+  <p class="muted">Abre um vídeo guardado no teu computador.</p>
+  <input type="file" accept="video/*" onchange="playVideo(event)">
+  <video id="video-player" controls style="width:100%;max-height:300px;margin-top:15px;background:#111;border-radius:12px"></video>`;
+
+ if(id==="paint")return `
+  <h2>🎨 WAT Paint</h2>
+  <p class="muted">Desenha livremente!</p>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+   <input type="color" id="paint-color" value="#087cf0">
+   <input type="range" id="paint-size" min="1" max="25" value="5">
+   <button class="secondary" onclick="clearPaint()">Limpar</button>
+  </div>
+  <canvas id="paintCanvas" width="900" height="320"></canvas>`;
+
+ if(id==="about")return `
+  <div style="text-align:center;padding:20px">
+   <div style="font-size:65px">💠</div>
+   <h1>WAT OS 4.0</h1>
+   <h3>ULTRA EDITION</h3>
+   <p>WORLD APPS TECNOLOGIA</p>
+   <p class="muted">Um projeto de sistema operativo criado para a WAT.</p>
+   <p>Versão 4.0.0</p>
+  </div>`;
+ return "<h2>Aplicação</h2>";
 }
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function browse(){
+ let value=document.getElementById("browser-url").value.trim();
+ if(!value)return;
+ let url;
+ if(/^https?:\/\//i.test(value))url=value;
+ else if(value.includes(".")&&!value.includes(" "))url="https://"+value;
+ else url="https://www.google.com/search?q="+encodeURIComponent(value);
+ window.open(url,"_blank","noopener,noreferrer");
+}
+function quickBrowse(url){window.open(url,"_blank","noopener,noreferrer")}
 
 function saveNotes(){
- notes=document.getElementById("noteText").value;
- localStorage.setItem("wat37notes",notes);
+ notesText=document.getElementById("notes-area").value;
+ localStorage.setItem("wat40notes",notesText);
  notify("Notas guardadas!");
 }
-function calc(x){
- const d=document.getElementById("calcDisplay");
- if(x==="C"){d.value="";return}
- if(x==="="){
-  try{
-   if(!/^[0-9+\-*/.() ]+$/.test(d.value))throw Error();
-   d.value=Function('"use strict";return ('+d.value+')')();
-  }catch{d.value="Erro"}
- }else d.value+=x;
-}
-function setTheme(t){
- const desktop=document.getElementById("desktop");
- desktop.style.background=t==="purple"?
- "linear-gradient(135deg,#251047,#813cba)":
- t==="dark"?"linear-gradient(135deg,#080b16,#29344b)":
- "radial-gradient(circle at 75% 20%,#42b5ff,transparent 30%),linear-gradient(135deg,#061a3a,#0875cf)";
- notify("Tema alterado!");
+function clearNotes(){
+ if(!confirm("Queres apagar todas as notas?"))return;
+ notesText="";
+ localStorage.removeItem("wat40notes");
+ document.getElementById("notes-area").value="";
+ notify("Notas apagadas.");
 }
 
-// NAVEGADOR
-function newTab(render=true){
- tabs.push({url:"",title:"Nova página"});
- activeTab=tabs.length-1;
- if(render)renderBrowser();
+function calcPress(k){
+ const d=document.getElementById("calc-display");
+ if(!d)return;
+ if(k==="C"){d.value="0";return}
+ if(k==="⌫"){d.value=d.value.slice(0,-1)||"0";return}
+ if(k==="="){
+  try{
+   const expression=d.value.replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-");
+   if(!/^[0-9+\-*/(). ]+$/.test(expression))throw Error();
+   const result=Function('"use strict";return ('+expression+')')();
+   if(!Number.isFinite(result))throw Error();
+   d.value=String(Number(result.toFixed(8)));
+  }catch{d.value="Erro"}
+  return;
+ }
+ d.value=d.value==="0"&&/[0-9]/.test(k)?k:d.value+k;
 }
-function renderBrowser(){
- const c=document.getElementById("content");
- c.innerHTML=`
-  <div class="tabs" id="tabs"></div>
-  <div class="toolbar">
-   <button onclick="browserHome()">🏠</button>
-   <input id="address" placeholder="Pesquisar ou escrever endereço..."
-    onkeydown="if(event.key==='Enter')navigate(this.value)">
-   <button onclick="navigate(document.getElementById('address').value)">Pesquisar</button>
-   <button onclick="openExternal()">↗ Abrir</button>
-   <button onclick="saveFavorite()">⭐</button>
-  </div>
-  <div id="browserPage" class="home"></div>`;
- renderTabs();
- showBrowserHome();
+
+function setWallpaper(name){
+ const bg=wallpaperOptions[name];
+ if(!bg)return;
+ const desk=document.getElementById("desktop");
+ desk.style.background=bg;
+ desk.style.backgroundSize="cover";
+ desk.style.backgroundPosition="center";
+ localStorage.setItem("wat40wallpaper",name);
+ localStorage.removeItem("wat40customWallpaper");
+ notify("Fundo "+name+" aplicado!");
 }
-function renderTabs(){
- const t=document.getElementById("tabs");
- if(!t)return;
- t.innerHTML=tabs.map((x,i)=>
-  `<div class="tab ${i===activeTab?"active":""}" onclick="selectTab(${i})">
-  ${escapeHTML(x.title)}
-  <span onclick="event.stopPropagation();closeTab(${i})"> ×</span></div>`
- ).join("")+`<div class="tab" onclick="newTab()">＋</div>`;
+function resetWallpaper(){
+ localStorage.removeItem("wat40wallpaper");
+ localStorage.removeItem("wat40customWallpaper");
+ document.getElementById("desktop").style.background=wallpaperOptions["Azul WAT"];
+ notify("Fundo original reposto!");
 }
-function selectTab(i){activeTab=i;renderTabs();showBrowserHome()}
-function closeTab(i){
- if(tabs.length===1){browserHome();return}
- tabs.splice(i,1);
- activeTab=Math.min(activeTab,tabs.length-1);
- renderTabs();showBrowserHome();
+function uploadWallpaper(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){notify("Escolhe uma imagem.");return}
+ if(file.size>1500000){notify("A imagem deve ter menos de 1,5 MB.");return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   localStorage.setItem("wat40customWallpaper",reader.result);
+   localStorage.removeItem("wat40wallpaper");
+   applySavedWallpaper();
+   notify("Papel de parede personalizado aplicado!");
+  }catch{notify("A imagem é demasiado grande para guardar.")}
+ };
+ reader.readAsDataURL(file);
 }
-function browserHome(){
- tabs[activeTab]={url:"",title:"Nova página"};
- renderTabs();showBrowserHome();
-}
-function showBrowserHome(){
- const p=document.getElementById("browserPage");
- if(!p)return;
- document.getElementById("address").value=tabs[activeTab].url;
- p.className="home";
- p.innerHTML=`
-  <div style="font-size:55px">🌐</div>
-  <h1>WAT Browser</h1>
-  <p>A tua porta para a Internet.</p>
-  <input id="homeSearch" placeholder="O que procuras?"
-   onkeydown="if(event.key==='Enter')navigate(this.value)">
-  <br><button class="primary" onclick="navigate(document.getElementById('homeSearch').value)">Pesquisar na Internet</button>
-  <h3>⭐ Favoritos</h3>
-  <div class="favorites" id="favoriteList"></div>
-  <p style="font-size:12px;color:#71849a">WAT Browser 1.3 · Working Web</p>`;
- renderFavorites();
-}
-function resolveAddress(value){
- let v=value.trim();
- if(!v)return "";
- if(/^https?:\/\//i.test(v))return v;
- if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/i.test(v))return "https://"+v;
- return "https://www.google.com/search?q="+encodeURIComponent(v);
-}
-function navigate(value){
- const url=resolveAddress(value);
- if(!url)return;
- tabs[activeTab]={url,title:url.replace(/^https?:\/\//,"").slice(0,22)};
- renderTabs();
- document.getElementById("address").value=url;
- showBrowserHome();
- openExternalURL(url);
-}
-function openExternalURL(url){
- const newWindow=window.open(url,"_blank","noopener,noreferrer");
- if(!newWindow){
-  notify("O navegador bloqueou a janela. Permite pop-ups para este ficheiro.");
+
+function applySavedWallpaper(){
+ const custom=localStorage.getItem("wat40customWallpaper");
+ const saved=localStorage.getItem("wat40wallpaper");
+ if(custom){
+  document.getElementById("desktop").style.background=`url("${custom}") center/cover`;
+ }else if(saved&&wallpaperOptions[saved]){
+  document.getElementById("desktop").style.background=wallpaperOptions[saved];
  }
 }
-function openExternal(){
- const url=tabs[activeTab].url;
- if(!url){notify("Escreve um endereço primeiro.");return}
- openExternalURL(url);
-}
-function saveFavorite(){
- const url=tabs[activeTab].url;
- if(!url){notify("Abre um site primeiro.");return}
- if(!favorites.includes(url))favorites.push(url);
- localStorage.setItem("wat37favorites",JSON.stringify(favorites));
- renderFavorites();
- notify("Favorito guardado!");
-}
-function renderFavorites(){
- const el=document.getElementById("favoriteList");
- if(!el)return;
- el.innerHTML=favorites.length?favorites.map((u,i)=>
- `<button onclick="openFavorite(${i})">⭐ ${escapeHTML(u.replace(/^https?:\/\//,"").slice(0,25))}</button>`
- ).join(""):"<p>Ainda não existem favoritos.</p>";
-}
-function openFavorite(i){navigate(favorites[i])}
 
-function notify(msg){
- const n=document.getElementById("message");
- n.textContent=msg;n.style.display="block";
- clearTimeout(notify.timer);
- notify.timer=setTimeout(()=>n.style.display="none",3000);
-}
-
-// Relógio
 function updateClock(){
- document.getElementById("clock").textContent=
- new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
+ const now=new Date();
+ const time=now.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
+ const date=now.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+ document.getElementById("clock").textContent=time;
+ document.getElementById("task-clock").textContent=time;
+ document.getElementById("date-widget").textContent=date;
+ document.getElementById("top-date").textContent=now.toLocaleDateString("pt-PT");
 }
-updateClock();setInterval(updateClock,1000);
+setInterval(updateClock,1000);
+updateClock();
 
-// Arrastar janela
-const w=document.getElementById("win");
-const h=document.getElementById("head");
-let dragging=false,dx=0,dy=0;
-h.addEventListener("mousedown",e=>{
- if(e.target.closest("button")||maximized)return;
- dragging=true;dx=e.clientX-w.offsetLeft;dy=e.clientY-w.offsetTop;
+function makeCalendar(){
+ const now=new Date();
+ const title=now.toLocaleDateString("pt-PT",{month:"long",year:"numeric"});
+ const heading=document.getElementById("calendar-month");
+ const grid=document.getElementById("calendar-grid");
+ if(!heading||!grid)return;
+ heading.textContent=title;
+ ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach(d=>{
+  const el=document.createElement("strong");el.textContent=d;grid.appendChild(el);
+ });
+ const first=new Date(now.getFullYear(),now.getMonth(),1);
+ const offset=(first.getDay()+6)%7;
+ const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ for(let i=0;i<offset;i++)grid.appendChild(document.createElement("span"));
+ for(let day=1;day<=days;day++){
+  const el=document.createElement("span");
+  el.textContent=day;
+  el.style.padding="8px 0";
+  el.style.borderRadius="8px";
+  if(day===now.getDate()){el.style.background="#087cf0";el.style.color="white"}
+  grid.appendChild(el);
+ }
+}
+
+function playMusic(event){
+ const file=event.target.files[0];if(!file)return;
+ const player=document.getElementById("audio-player");
+ if(currentAudio)URL.revokeObjectURL(currentAudio);
+ currentAudio=URL.createObjectURL(file);
+ player.src=currentAudio;player.play();
+}
+function playVideo(event){
+ const file=event.target.files[0];if(!file)return;
+ const player=document.getElementById("video-player");
+ if(currentVideo)URL.revokeObjectURL(currentVideo);
+ currentVideo=URL.createObjectURL(file);
+ player.src=currentVideo;player.play();
+}
+
+let painting=false;
+function initPaint(){
+ const canvas=document.getElementById("paintCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ function pos(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+ }
+ canvas.onpointerdown=e=>{
+  painting=true;canvas.setPointerCapture(e.pointerId);
+  const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);
+ };
+ canvas.onpointermove=e=>{
+  if(!painting)return;
+  const p=pos(e);
+  ctx.strokeStyle=document.getElementById("paint-color").value;
+  ctx.lineWidth=document.getElementById("paint-size").value;
+  ctx.lineCap="round";ctx.lineTo(p.x,p.y);ctx.stroke();
+ };
+ canvas.onpointerup=()=>painting=false;
+ canvas.onpointercancel=()=>painting=false;
+}
+function clearPaint(){
+ const canvas=document.getElementById("paintCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+document.addEventListener("click",e=>{
+ if(e.target.closest("#start-menu")||e.target.closest("#start-button"))return;
+ if(!e.target.closest("#notification-panel")&&!e.target.closest("#task-right"))closeNotifications();
 });
-document.addEventListener("mousemove",e=>{
- if(!dragging)return;
- w.style.left=(e.clientX-dx)+"px";
- w.style.top=(e.clientY-dy)+"px";
+
+document.addEventListener("click",e=>{
+ const win=e.target.closest(".win");
+ if(!win)return;
+ if(win.querySelector("#calendar-grid"))makeCalendar();
+ if(win.querySelector("#paintCanvas"))initPaint();
 });
-document.addEventListener("mouseup",()=>dragging=false);
+
+buildStart();
+applySavedWallpaper();
+notify("WAT OS 4.0 iniciado com sucesso!");
 </script>
 </body>
 </html>
