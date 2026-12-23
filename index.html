@@ -4,112 +4,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAT OS 3.2</title>
+<title>WAT OS 3.4</title>
 <style>
-:root {
-  --accent:#087cf0;
-  --bg:#dcecff;
-  --panel:rgba(255,255,255,.88);
-  --text:#17243a;
+:root{
+ --blue:#1688ff;
+ --glass:rgba(255,255,255,.72);
+ --text:#17243a;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--text);
-  background:#dcecff;
-  overflow:hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:"Segoe UI",Arial,sans-serif;
+ overflow:hidden;
+ color:var(--text);
+ background:#c5e4ff;
 }
-#login {
-  position:fixed;inset:0;z-index:20;
-  background:linear-gradient(135deg,#0755b5,#1599f5);
-  display:flex;align-items:center;justify-content:center;
-  color:white;text-align:center;
+button{cursor:pointer;border:0;font:inherit}
+#login{
+ position:fixed;inset:0;z-index:100;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#0755a9,#168bfa,#b1e6ff);
+ color:white;text-align:center;
 }
-.loginbox {
-  background:#ffffff8
-    
-  0;
-  padding:45px;border-radius:25px;
-  backdrop-filter:blur(15px);
+.loginbox{
+ padding:40px;width:340px;max-width:90%;
+ border-radius:28px;background:#ffffff25;
+ border:1px solid #ffffff70;
+ backdrop-filter:blur(25px);
+ box-shadow:0 20px 70px #003b8060;
 }
-.loginbox input {
-  padding:13px;border:0;border-radius:9px;
-  margin:12px;width:220px;
+.loginbox h1{font-size:38px}
+.loginbox input{
+ padding:13px;width:100%;border:0;
+ border-radius:12px;margin:15px 0;
 }
-button {
-  border:0;border-radius:9px;padding:10px 15px;
-  cursor:pointer;background:var(--accent);color:white;
-  font-weight:bold;
+.primary{
+ background:var(--blue);color:white;
+ padding:12px 22px;border-radius:12px;
 }
-button:hover {filter:brightness(1.1)}
-#desktop {
-  display:none;position:fixed;inset:0;
-  background:linear-gradient(135deg,#9bcfff,#e9f4ff);
+#desktop{display:none;position:fixed;inset:0}
+#wallpaper{
+ position:absolute;inset:0;
+ background:
+ radial-gradient(ellipse at 75% 30%,#c9f5ff 0%,transparent 35%),
+ radial-gradient(ellipse at 25% 80%,#398cf3 0%,transparent 40%),
+ linear-gradient(135deg,#061e57,#087ce5,#75d6ff);
+ background-size:cover;background-position:center;
 }
-.wallpaper {
-  position:absolute;inset:0;
-  background:
-  radial-gradient(circle at 70% 40%,#ffffffaa,transparent 35%),
-  linear-gradient(135deg,#087cf0,#68c5ff);
+#desktop:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(120deg,#ffffff08,transparent);
+ pointer-events:none;
 }
-#icons {
-  position:absolute;top:20px;left:20px;
-  display:grid;gap:22px;
+#topbar{
+ position:absolute;top:0;left:0;right:0;height:35px;
+ background:#ffffff75;backdrop-filter:blur(20px);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 18px;font-size:12px;z-index:30;
 }
-.appicon {
-  width:85px;text-align:center;color:white;
-  cursor:pointer;text-shadow:0 1px 5px #333;
+#icons{
+ position:absolute;top:58px;left:24px;
+ display:grid;grid-template-columns:repeat(2,80px);
+ gap:22px;z-index:2;
 }
-.appicon span {font-size:35px;display:block;margin-bottom:6px}
-#taskbar {
-  position:absolute;bottom:0;left:0;right:0;height:58px;
-  background:#ffffffc9;backdrop-filter:blur(20px);
-  display:flex;align-items:center;justify-content:center;gap:12px;
+.icon{
+ color:white;text-align:center;cursor:pointer;
+ text-shadow:0 2px 6px #0007;
+ padding:8px 3px;border-radius:12px;
+ font-size:12px;
 }
-#taskbar button {font-size:20px;padding:8px 13px}
-#clock {
-  position:absolute;right:18px;text-align:right;font-size:12px;
+.icon:hover{background:#ffffff35}
+.icon span{display:block;font-size:34px;margin-bottom:6px}
+#dock{
+ position:absolute;bottom:15px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:8px;padding:10px 13px;
+ border:1px solid #ffffff99;
+ border-radius:22px;background:#ffffff70;
+ backdrop-filter:blur(28px);
+ box-shadow:0 10px 35px #001c4050;
+ z-index:40;
 }
-#startmenu {
-  display:none;position:absolute;bottom:68px;left:50%;
-  transform:translateX(-50%);
-  width:340px;padding:20px;border-radius:18px;
-  background:var(--panel);backdrop-filter:blur(20px);
-  box-shadow:0 10px 35px #1235;
+#dock button{
+ width:49px;height:49px;font-size:25px;
+ border-radius:14px;background:#ffffff80;
+ transition:.2s;
 }
-#startmenu h2 {margin-top:0}
-.startapps {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.startapps button {height:75px;background:#e8f2ff;color:#123}
-.window {
-  position:absolute;top:12%;left:20%;
-  width:520px;height:370px;
-  background:white;border-radius:13px;
-  box-shadow:0 15px 40px #1235;
-  overflow:hidden;resize:both;min-width:280px;min-height:180px;
+#dock button:hover{transform:translateY(-9px) scale(1.12)}
+#dock button:active{transform:scale(.9)}
+#start{
+ display:none;position:absolute;bottom:90px;left:50%;
+ transform:translateX(-50%);
+ width:370px;max-width:94%;
+ padding:22px;border-radius:24px;
+ background:#f3f8ffdc;backdrop-filter:blur(30px);
+ border:1px solid #ffffff;
+ box-shadow:0 20px 60px #001c4055;
+ z-index:45;
 }
-.titlebar {
-  height:43px;background:#f0f5fb;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 12px;cursor:move;font-weight:bold;
+#start h2{margin-top:0}
+#start input{
+ width:100%;padding:12px;border:1px solid #d5e1f0;
+ border-radius:12px;margin-bottom:16px;
 }
-.controls button {padding:5px 9px;margin-left:3px}
-.content {padding:16px;height:calc(100% - 43px);overflow:auto}
-.content input,.content textarea,.content select {
-  padding:10px;border:1px solid #ccd6e5;border-radius:7px;
-  max-width:100%;
+.apps{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;
 }
-.content textarea {width:100%;height:200px}
-.appgrid {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.storeapp {
-  background:#edf5ff;border-radius:12px;padding:12px;
-  text-align:center;
+.apps button{
+ height:75px;border-radius:13px;
+ background:#e5effc;color:#17324e;
 }
-.storeapp div {font-size:30px}
-#toast {
-  position:absolute;right:20px;bottom:75px;
-  background:#17243a;color:white;padding:13px 20px;
-  border-radius:12px;display:none;
+.window{
+ position:absolute;left:18%;top:12%;
+ width:590px;height:430px;
+ max-width:95vw;max-height:82vh;
+ min-width:280px;min-height:200px;
+ display:flex;flex-direction:column;
+ border:1px solid #ffffff;
+ border-radius:17px;
+ background:#f9fbfff0;
+ backdrop-filter:blur(28px);
+ box-shadow:0 20px 65px #001b4645;
+ overflow:hidden;
+ z-index:10;
+ animation:open .18s ease;
+}
+@keyframes open{
+ from{opacity:0;transform:scale(.96)}
+ to{opacity:1;transform:scale(1)}
+}
+.titlebar{
+ height:46px;flex-shrink:0;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 12px;
+ background:#eaf3ffdf;
+ cursor:move;user-select:none;
+}
+.titlebar button{
+ width:29px;height:29px;
+ border-radius:9px;background:#dce9f8;
+}
+.titlebar button:last-child{background:#ffdede;color:#9e2525}
+.content{padding:18px;overflow:auto;flex:1}
+.content h2{margin-top:0}
+.content input:not([type=color]),.content textarea{
+ padding:11px;border:1px solid #d3deec;
+ border-radius:10px;max-width:100%;
+}
+.content textarea{width:100%;height:220px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.tile{
+ background:#eaf3ff;padding:15px;
+ text-align:center;border-radius:14px;
+}
+.tile span{display:block;font-size:30px;margin-bottom:8px}
+.content button{
+ background:var(--blue);color:white;
+ padding:10px 13px;border-radius:10px;
+}
+.wallgrid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.wallcard{
+ background:#e8f1fc;border:2px solid transparent;
+ border-radius:13px;padding:7px;color:#17243a;
+}
+.wallcard.selected{border-color:var(--blue)}
+.wallthumb{height:85px;border-radius:8px}
+#toast{
+ display:none;position:absolute;right:20px;bottom:90px;
+ padding:13px 18px;border-radius:13px;
+ background:#152a44;color:white;z-index:80;
+}
+@media(max-width:600px){
+ #dock{gap:4px;padding:7px}
+ #dock button{width:40px;height:43px;font-size:21px}
+ .window{left:2%;top:8%;width:96%;height:78%}
 }
 </style>
 </head>
@@ -117,285 +193,245 @@ button:hover {filter:brightness(1.1)}
 
 <div id="login">
  <div class="loginbox">
-  <h1>🌐 WAT OS 3.2</h1>
-  <p>Bem-vindo ao teu sistema operativo</p>
-  <input id="username" placeholder="O teu nome">
-  <br>
-  <button onclick="enterOS()">Entrar →</button>
+  <h1>🌐 WAT OS</h1>
+  <p>MC STYLE EDITION</p>
+  <p>WORLD APPS TECNOLOGIA</p>
+  <input id="username" placeholder="Nome de utilizador">
+  <button class="primary" onclick="enterOS()">Entrar →</button>
  </div>
 </div>
 
 <div id="desktop">
- <div class="wallpaper"></div>
- <div id="icons">
-  <div class="appicon" onclick="openApp('store')"><span>🛍️</span>WAT Store</div>
-  <div class="appicon" onclick="openApp('notes')"><span>📝</span>Notas</div>
-  <div class="appicon" onclick="openApp('calc')"><span>🧮</span>Calculadora</div>
-  <div class="appicon" onclick="openApp('calendar')"><span>📅</span>Calendário</div>
-  <div class="appicon" onclick="openApp('paint')"><span>🎨</span>Paint</div>
-  <div class="appicon" onclick="openApp('files')"><span>📁</span>Explorador</div>
-  <div class="appicon" onclick="openApp('settings')"><span>⚙️</span>Definições</div>
+ <div id="wallpaper"></div>
+
+ <div id="topbar">
+  <b>🌐 WAT OS</b>
+  <span id="topclock"></span>
  </div>
 
- <div id="startmenu">
-  <h2>Iniciar</h2>
-  <p id="welcome">Bem-vindo!</p>
-  <div class="startapps">
-   <button onclick="openApp('store')">🛍️<br>Store</button>
-   <button onclick="openApp('notes')">📝<br>Notas</button>
-   <button onclick="openApp('calc')">🧮<br>Calculadora</button>
-   <button onclick="openApp('calendar')">📅<br>Calendário</button>
-   <button onclick="openApp('paint')">🎨<br>Paint</button>
-   <button onclick="openApp('settings')">⚙️<br>Definições</button>
-  </div>
+ <div id="icons">
+  <div class="icon" onclick="openApp('files')"><span>📁</span>Ficheiros</div>
+  <div class="icon" onclick="openApp('store')"><span>🛍️</span>WAT Store</div>
+  <div class="icon" onclick="openApp('notes')"><span>📝</span>Notas</div>
+  <div class="icon" onclick="openApp('wallpapers')"><span>🖼️</span>Fundos</div>
+  <div class="icon" onclick="openApp('calc')"><span>🧮</span>Calculadora</div>
+  <div class="icon" onclick="openApp('settings')"><span>⚙️</span>Definições</div>
+ </div>
+
+ <div id="start">
+  <h2>Bem-vindo ao WAT OS</h2>
+  <input id="search" placeholder="Pesquisar..." oninput="renderApps(this.value)">
+  <div class="apps" id="appList"></div>
   <hr>
   <button onclick="logout()">Terminar sessão</button>
  </div>
 
- <div id="taskbar">
-  <button onclick="toggleStart()">⊞</button>
-  <button onclick="openApp('store')">🛍️</button>
-  <button onclick="openApp('files')">📁</button>
-  <button onclick="openApp('settings')">⚙️</button>
-  <div id="clock"></div>
+ <div id="dock">
+  <button onclick="toggleStart()" title="Iniciar">🌐</button>
+  <button onclick="openApp('store')" title="Store">🛍️</button>
+  <button onclick="openApp('files')" title="Ficheiros">📁</button>
+  <button onclick="openApp('notes')" title="Notas">📝</button>
+  <button onclick="openApp('calc')" title="Calculadora">🧮</button>
+  <button onclick="openApp('settings')" title="Definições">⚙️</button>
  </div>
  <div id="toast"></div>
 </div>
 
 <script>
-const apps = {
- store:{title:"WAT Store",icon:"🛍️"},
- notes:{title:"WAT Notas",icon:"📝"},
- calc:{title:"Calculadora",icon:"🧮"},
- calendar:{title:"Calendário",icon:"📅"},
- paint:{title:"WAT Paint",icon:"🎨"},
- files:{title:"Explorador de Ficheiros",icon:"📁"},
- settings:{title:"Definições",icon:"⚙️"},
- about:{title:"Sobre o WAT OS",icon:"🌐"}
+const apps={
+ store:["🛍️","WAT Store"],
+ files:["📁","Ficheiros"],
+ notes:["📝","Notas"],
+ calc:["🧮","Calculadora"],
+ wallpapers:["🖼️","Papéis de parede"],
+ settings:["⚙️","Definições"],
+ about:["🌐","Sobre"]
 };
 
-let installed = JSON.parse(localStorage.getItem("wat-installed") || '["store","notes","calc","calendar","paint","files","settings"]');
-let zIndex = 5;
+const backgrounds=[
+ ["blue","Azul WAT","radial-gradient(circle at 70% 30%,#b4efff,transparent 35%),linear-gradient(135deg,#063e91,#087cf0,#74d8ff)"],
+ ["purple","Roxo","radial-gradient(circle at 70% 30%,#f4baff,transparent 35%),linear-gradient(135deg,#32106c,#9d55dd)"],
+ ["dark","Escuro","radial-gradient(circle at 70% 40%,#416ba8,transparent 35%),linear-gradient(135deg,#050b19,#142c50)"],
+ ["green","Natureza","radial-gradient(circle at 70% 40%,#b2e8a4,transparent 30%),linear-gradient(135deg,#164d45,#60a985)"],
+ ["sunset","Pôr do Sol","radial-gradient(circle at 70% 30%,#fff5b0,transparent 30%),linear-gradient(135deg,#633080,#ef806e,#ffc37a)"],
+ ["glass","WAT Glass","radial-gradient(circle at 70% 30%,#fff,transparent 35%),linear-gradient(135deg,#b2d8fa,#5b9bdb,#e8f7ff)"]
+];
+
+let installed=JSON.parse(localStorage.getItem("wat-installed") ||
+ '["store","files","notes","calc","wallpapers","settings","about"]');
+let customWallpaper=localStorage.getItem("wat-custom")||"";
+let currentBg=localStorage.getItem("wat-bg")||"blue";
+let z=10;
 
 function enterOS(){
- const name=document.getElementById("username").value.trim() || "Utilizador";
+ let name=document.getElementById("username").value.trim()||"Utilizador";
  localStorage.setItem("wat-user",name);
- document.getElementById("welcome").textContent="Olá, "+name+"!";
  document.getElementById("login").style.display="none";
  document.getElementById("desktop").style.display="block";
- notify("Bem-vindo ao WAT OS 3.2!");
+ applyBackground();
+ renderApps();
+ toast("Bem-vindo, "+name+"!");
 }
+document.getElementById("username").value=localStorage.getItem("wat-user")||"";
 document.getElementById("username").addEventListener("keydown",e=>{
- if(e.key==="Enter") enterOS();
+ if(e.key==="Enter")enterOS();
 });
+
 function logout(){
  document.getElementById("desktop").style.display="none";
  document.getElementById("login").style.display="flex";
- document.getElementById("startmenu").style.display="none";
+ document.getElementById("start").style.display="none";
 }
 function toggleStart(){
- const m=document.getElementById("startmenu");
- m.style.display=m.style.display==="block"?"none":"block";
+ let s=document.getElementById("start");
+ s.style.display=s.style.display==="block"?"none":"block";
 }
-function notify(message){
- const t=document.getElementById("toast");
- t.textContent=message;t.style.display="block";
+function renderApps(q=""){
+ document.getElementById("appList").innerHTML=
+ Object.entries(apps).filter(([id,a])=>
+ installed.includes(id)&&(id+a[1]).toLowerCase().includes(q.toLowerCase()))
+ .map(([id,a])=>`<button onclick="openApp('${id}')">${a[0]}<br>${a[1]}</button>`).join("");
+}
+function toast(msg){
+ let t=document.getElementById("toast");
+ t.textContent=msg;t.style.display="block";
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display="none",2500);
+ window.toastTimer=setTimeout(()=>t.style.display="none",2400);
 }
 function openApp(id){
- document.getElementById("startmenu").style.display="none";
- if(!apps[id])return;
- if(id!=="store" && !installed.includes(id)){
-  notify("Instala primeiro esta aplicação na WAT Store.");
-  return;
- }
- const old=document.getElementById("window-"+id);
- if(old){old.style.display="block";old.style.zIndex=++zIndex;return}
- const w=document.createElement("div");
- w.className="window";w.id="window-"+id;
- w.style.zIndex=++zIndex;
+ document.getElementById("start").style.display="none";
+ if(!installed.includes(id)){toast("Instala primeiro na WAT Store.");return}
+ let old=document.getElementById("win-"+id);
+ if(old){old.style.display="flex";old.style.zIndex=++z;return}
+ let w=document.createElement("div");
+ w.className="window";w.id="win-"+id;w.style.zIndex=++z;
  w.innerHTML=`
-  <div class="titlebar">
-   <span>${apps[id].icon} ${apps[id].title}</span>
-   <div class="controls">
-    <button onclick="minimizeApp('${id}')">−</button>
-    <button onclick="maximizeApp('${id}')">□</button>
-    <button onclick="closeApp('${id}')">×</button>
-   </div>
-  </div>
-  <div class="content" id="content-${id}">${appContent(id)}</div>`;
+ <div class="titlebar">
+ <b>${apps[id][0]} ${apps[id][1]}</b>
+ <div>
+ <button onclick="minApp('${id}')">−</button>
+ <button onclick="maxApp('${id}')">□</button>
+ <button onclick="closeApp('${id}')">×</button>
+ </div></div>
+ <div class="content">${content(id)}</div>`;
  document.getElementById("desktop").appendChild(w);
- makeDraggable(w);
+ drag(w);
+ if(id==="store")renderStore();
+ if(id==="wallpapers")renderWallpapers();
+ if(id==="notes")document.querySelector("#win-notes textarea").value=localStorage.getItem("wat-notes")||"";
 }
-function closeApp(id){
- document.getElementById("window-"+id)?.remove();
-}
-function minimizeApp(id){
- document.getElementById("window-"+id).style.display="none";
-}
-function maximizeApp(id){
- const w=document.getElementById("window-"+id);
+function closeApp(id){document.getElementById("win-"+id)?.remove()}
+function minApp(id){document.getElementById("win-"+id).style.display="none"}
+function maxApp(id){
+ let w=document.getElementById("win-"+id);
  if(w.dataset.max==="yes"){
-  w.style.cssText="";w.style.zIndex=++zIndex;w.dataset.max="no";
+ w.style.left=w.dataset.l;w.style.top=w.dataset.t;
+ w.style.width=w.dataset.w;w.style.height=w.dataset.h;
+ w.dataset.max="no";
  }else{
-  w.style.left="0";w.style.top="0";
-  w.style.width="100%";w.style.height="calc(100% - 58px)";
-  w.dataset.max="yes";
+ w.dataset.l=w.style.left||"18%";w.dataset.t=w.style.top||"12%";
+ w.dataset.w=w.style.width||"590px";w.dataset.h=w.style.height||"430px";
+ w.style.left="0";w.style.top="35px";
+ w.style.width="100%";w.style.height="calc(100% - 105px)";
+ w.dataset.max="yes";
  }
 }
-function makeDraggable(w){
- const bar=w.querySelector(".titlebar");
- let dragging=false,dx=0,dy=0;
- bar.addEventListener("mousedown",e=>{
-  if(e.target.tagName==="BUTTON")return;
-  dragging=true;dx=e.clientX-w.offsetLeft;dy=e.clientY-w.offsetTop;
-  w.style.zIndex=++zIndex;
+function drag(w){
+ let bar=w.querySelector(".titlebar"),moving=false,dx=0,dy=0;
+ bar.addEventListener("pointerdown",e=>{
+ if(e.target.tagName==="BUTTON"||w.dataset.max==="yes")return;
+ moving=true;dx=e.clientX-w.offsetLeft;dy=e.clientY-w.offsetTop;
+ w.style.zIndex=++z;bar.setPointerCapture(e.pointerId);
  });
- document.addEventListener("mousemove",e=>{
-  if(!dragging)return;
-  w.style.left=(e.clientX-dx)+"px";
-  w.style.top=Math.max(0,e.clientY-dy)+"px";
+ bar.addEventListener("pointermove",e=>{
+ if(moving){w.style.left=e.clientX-dx+"px";w.style.top=Math.max(35,e.clientY-dy)+"px"}
  });
- document.addEventListener("mouseup",()=>dragging=false);
+ bar.addEventListener("pointerup",()=>moving=false);
+ bar.addEventListener("pointercancel",()=>moving=false);
 }
-function appContent(id){
- if(id==="store")return `
-  <h2>Descobre aplicações</h2>
-  <input id="storeSearch" placeholder="Pesquisar aplicações..." oninput="filterStore()">
-  <div class="appgrid" id="storeGrid"></div>`;
- if(id==="notes")return `
-  <h2>As minhas notas</h2>
-  <textarea id="notesText" placeholder="Escreve aqui..."></textarea>
-  <p><button onclick="saveNotes()">Guardar notas</button></p>`;
- if(id==="calc")return `
-  <h2>Calculadora</h2>
-  <input id="calcDisplay" style="width:100%;font-size:25px" readonly>
-  <div class="appgrid" style="margin-top:12px">
-  ${["7","8","9","÷","4","5","6","×","1","2","3","-","0",".","C","+","="].map(x=>`<button onclick="calcPress('${x}')">${x}</button>`).join("")}
-  </div>`;
- if(id==="calendar")return `
-  <h2>Calendário</h2><h3 id="calendarDate"></h3>
-  <div id="calendarGrid"></div>`;
- if(id==="paint")return `
-  <h2>WAT Paint</h2>
-  <input type="color" id="paintColor" value="#087cf0">
-  <button onclick="clearPaint()">Limpar</button>
-  <canvas id="paintCanvas" width="650" height="280" style="border:1px solid #aaa;max-width:100%;touch-action:none"></canvas>`;
- if(id==="files")return `
-  <h2>Explorador</h2>
-  <p>📁 Este Computador</p>
-  <div class="storeapp">💻<br>Disco local (C:)</div>
-  <p>📄 Documentos</p><p>🖼️ Imagens</p><p>📥 Transferências</p>
-  <small>Explorador demonstrativo do WAT OS.</small>`;
- if(id==="settings")return `
-  <h2>Personalização</h2>
-  <p>Escolhe a cor do WAT OS:</p>
-  <div class="appgrid">
-  <button onclick="setTheme('#087cf0')">Azul WAT</button>
-  <button onclick="setTheme('#8255d9')">Roxo</button>
-  <button onclick="setTheme('#222b3a')">Escuro</button>
-  <button onclick="setTheme('#ed8b36')">Pôr do sol</button>
-  <button onclick="setTheme('#159b72')">Verde</button>
-  </div>
-  <hr><button onclick="openApp('about')">Sobre o WAT OS</button>`;
- if(id==="about")return `
-  <h2>🌐 WAT OS 3.2</h2>
-  <p>Desenvolvido pela WORLD APPS TECNOLOGIA.</p>
-  <p>Um sistema operativo experimental criado para funcionar no navegador.</p>`;
+
+function content(id){
+ if(id==="store")return `<h2>WAT Store</h2><p>Aplicações disponíveis</p><div class="grid" id="storeGrid"></div>`;
+ if(id==="files")return `<h2>Ficheiros</h2><div class="grid"><div class="tile"><span>📁</span>Documentos</div><div class="tile"><span>🖼️</span>Imagens</div><div class="tile"><span>📥</span>Transferências</div></div><p>Explorador demonstrativo.</p>`;
+ if(id==="notes")return `<h2>As minhas notas</h2><textarea id="noteText" placeholder="Escreve aqui..."></textarea><p><button onclick="saveNotes()">Guardar</button></p>`;
+ if(id==="calc")return `<h2>Calculadora</h2><input id="display" readonly style="width:100%;font-size:24px;margin-bottom:12px"><div class="grid">${["7","8","9","÷","4","5","6","×","1","2","3","-","0",".","C","+","="].map(x=>`<button onclick="calc('${x}')">${x}</button>`).join("")}</div>`;
+ if(id==="wallpapers")return `<h2>Papéis de parede</h2><p>Escolhe o teu ambiente.</p><div class="wallgrid" id="wallGrid"></div><hr><input type="file" accept="image/*" onchange="upload(event)"><p><button onclick="resetBg()">Repor Azul WAT</button></p>`;
+ if(id==="settings")return `<h2>Definições</h2><p>Personaliza o WAT OS.</p><button onclick="openApp('wallpapers')">🖼️ Papéis de parede</button><hr><button onclick="openApp('about')">Sobre o WAT OS</button>`;
+ if(id==="about")return `<h2>🌐 WAT OS 3.4</h2><p>MC STYLE EDITION</p><p>WORLD APPS TECNOLOGIA</p><p>Sistema experimental baseado no navegador.</p>`;
 }
-function filterStore(){
- const q=document.getElementById("storeSearch").value.toLowerCase();
- renderStore(q);
+function renderStore(){
+ let g=document.getElementById("storeGrid");
+ if(!g)return;
+ g.innerHTML=Object.entries(apps).map(([id,a])=>`
+ <div class="tile"><span>${a[0]}</span><b>${a[1]}</b><p>${installed.includes(id)?"Instalada ✓":`<button onclick="install('${id}')">Instalar</button>`}</p></div>`).join("");
 }
-function renderStore(q=""){
- const grid=document.getElementById("storeGrid");
- if(!grid)return;
- grid.innerHTML=Object.entries(apps)
- .filter(([id,a])=>(a.title+" "+id).toLowerCase().includes(q))
- .map(([id,a])=>`
-  <div class="storeapp">
-   <div>${a.icon}</div><b>${a.title}</b><br><br>
-   ${installed.includes(id)
-    ?'<button disabled>Instalada ✓</button>'
-    :`<button onclick="installApp('${id}')">Instalar</button>`}
-  </div>`).join("");
-}
-function installApp(id){
+function install(id){
  if(!installed.includes(id))installed.push(id);
  localStorage.setItem("wat-installed",JSON.stringify(installed));
- renderStore(document.getElementById("storeSearch")?.value.toLowerCase()||"");
- notify(apps[id].title+" instalada!");
+ renderStore();renderApps();toast(apps[id][1]+" instalada!");
 }
+function renderWallpapers(){
+ let g=document.getElementById("wallGrid");
+ if(!g)return;
+ g.innerHTML=backgrounds.map(([id,name,css])=>`
+ <button class="wallcard ${id===currentBg&&!customWallpaper?"selected":""}" onclick="setBg('${id}')">
+ <div class="wallthumb" style="background:${css}"></div>${name}</button>`).join("");
+}
+function setBg(id){
+ currentBg=id;customWallpaper="";
+ localStorage.setItem("wat-bg",id);
+ localStorage.removeItem("wat-custom");
+ applyBackground();renderWallpapers();toast("Papel de parede aplicado!");
+}
+function applyBackground(){
+ let el=document.getElementById("wallpaper");
+ if(customWallpaper)el.style.background=`url("${customWallpaper}") center/cover`;
+ else{
+ let bg=backgrounds.find(x=>x[0]===currentBg)||backgrounds[0];
+ el.style.background=bg[2];
+ }
+}
+function upload(e){
+ let f=e.target.files[0];if(!f)return;
+ if(!f.type.startsWith("image/")){toast("Ficheiro inválido.");return}
+ if(f.size>2*1024*1024){toast("Imagem demasiado grande. Máximo 2 MB.");return}
+ let reader=new FileReader();
+ reader.onload=()=>{
+ try{
+ localStorage.setItem("wat-custom",reader.result);
+ customWallpaper=reader.result;applyBackground();
+ toast("Imagem aplicada!");
+ }catch{toast("Não foi possível guardar a imagem.")}
+ };
+ reader.readAsDataURL(f);
+}
+function resetBg(){setBg("blue")}
 function saveNotes(){
- localStorage.setItem("wat-notes",document.getElementById("notesText").value);
- notify("Notas guardadas!");
+ localStorage.setItem("wat-notes",document.getElementById("noteText").value);
+ toast("Notas guardadas!");
 }
-function calcPress(x){
- const d=document.getElementById("calcDisplay");
+function calc(x){
+ let d=document.getElementById("display");
  if(x==="C"){d.value="";return}
  if(x==="="){
-  try{
-   let expression=d.value.replaceAll("×","*").replaceAll("÷","/");
-   if(!/^[0-9+\-*/.() ]+$/.test(expression))throw Error();
-   d.value=String(Function('"use strict";return ('+expression+')')());
-  }catch{d.value="Erro"}
-  return;
+ try{
+ let exp=d.value.replaceAll("×","*").replaceAll("÷","/");
+ if(!/^[0-9+\-*/.() ]+$/.test(exp))throw Error();
+ let result=Function('"use strict";return ('+exp+')')();
+ if(!Number.isFinite(result))throw Error();
+ d.value=result;
+ }catch{d.value="Erro"}return;
  }
+ if(d.value==="Erro")d.value="";
  d.value+=x;
 }
-function setTheme(color){
- document.documentElement.style.setProperty("--accent",color);
- localStorage.setItem("wat-theme",color);
- notify("Tema atualizado!");
+function clock(){
+ let d=new Date();
+ document.getElementById("topclock").textContent=
+ d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})+
+ " · "+d.toLocaleDateString("pt-PT");
 }
-function clearPaint(){
- const c=document.getElementById("paintCanvas");
- c.getContext("2d").clearRect(0,0,c.width,c.height);
-}
-document.addEventListener("click",e=>{
- if(e.target.id==="window-notes"||e.target.closest("#window-notes")){
-  const t=document.getElementById("notesText");
-  if(t && !t.dataset.loaded){
-   t.value=localStorage.getItem("wat-notes")||"";
-   t.dataset.loaded="yes";
-  }
- }
-});
-document.addEventListener("mousedown",e=>{
- if(e.target.id==="paintCanvas"){
-  const c=e.target,ctx=c.getContext("2d");
-  const rect=c.getBoundingClientRect();
-  const scaleX=c.width/rect.width,scaleY=c.height/rect.height;
-  let drawing=true;
-  const pos=ev=>({x:(ev.clientX-rect.left)*scaleX,y:(ev.clientY-rect.top)*scaleY});
-  let p=pos(e);
-  ctx.beginPath();ctx.moveTo(p.x,p.y);
-  ctx.strokeStyle=document.getElementById("paintColor").value;
-  ctx.lineWidth=4;ctx.lineCap="round";
-  function move(ev){
-   if(!drawing)return;
-   p=pos(ev);ctx.lineTo(p.x,p.y);ctx.stroke();
-  }
-  function stop(){
-   drawing=false;document.removeEventListener("mousemove",move);
-   document.removeEventListener("mouseup",stop);
-  }
-  document.addEventListener("mousemove",move);
-  document.addEventListener("mouseup",stop);
- }
-});
-function updateClock(){
- const now=new Date();
- document.getElementById("clock").innerHTML=
- now.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})+
- "<br>"+now.toLocaleDateString("pt-PT");
-}
-setInterval(updateClock,1000);updateClock();
-setTimeout(()=>{
- const theme=localStorage.getItem("wat-theme");
- if(theme)setTheme(theme);
-},0);
+setInterval(clock,1000);clock();
 </script>
 </body>
 </html>
